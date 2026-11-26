@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by fitted implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">◉</div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="sub">Pre-token protocols, ranked by what their token would be worth — fitted from the market, tested held-out, with the range stated, not hidden.</p>
+    </div>
+  </div>
+  <div class="snapshot" id="snapshot-line">Loading snapshot…</div>
+</header>
+
+<section class="method-strip" id="method-strip" aria-label="Model summary">
+  <div class="ms-title">THE MODEL, IN ONE LINE</div>
+  <div class="ms-body" id="method-strip-body">Fitting the model from the sealed snapshot…</div>
+  <div class="ms-valid" id="method-strip-valid"></div>
+</section>
+
+<nav class="views">
+  <a href="#/" data-view="board">Board</a>
+  <a href="#/comparables" data-view="comparables">Market comparables</a>
+  <a href="#/method" data-view="method">Method &amp; validation</a>
+  <span class="views-note">Every row links to a detail view with its model breakdown, farm plan and farm economics.</span>
+</nav>
+
+<main>
+  <section id="view-board" class="view">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search protocols">
+      <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="scope" aria-label="Filter by scope">
+        <option value="all">All 198 ranked</option>
+        <option value="watchlist">Watchlist only (40)</option>
+        <option value="early">Early finds — below the $50M floor</option>
+      </select>
+      <select id="sort" aria-label="Sort board">
+        <option value="value">Sort: implied value ↓</option>
+        <option value="tvl">Sort: TVL ↓</option>
+        <option value="multiple">Sort: multiple ↓</option>
+        <option value="growth">Sort: 7-day growth ↓</option>
+        <option value="hourly">Sort: $/hour @2% ↓</option>
+      </select>
+    </div>
+    <div class="count" id="board-count"></div>
+    <table class="board">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+          <th class="num">Age</th>
+          <th class="num">Implied value · 80% range</th>
+          <th class="num">× mult</th>
+          <th class="num">Min $</th>
+          <th class="num">$/h @2%</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <div class="pager">
+      <button id="prev" type="button">← Prev</button>
+      <span id="page-info"></span>
+      <button id="next" type="button">Next →</button>
+    </div>
+    <p class="fine">Implied value is the <b>median</b> outcome under the fitted model — the market’s own multiples span 0.01× to 400×, so the 80% range is wide by honesty, not by sloppiness. A protocol’s 7-day growth and age are shown on every row; the model tested both on the 119 token-bearing protocols and found no measurable signal (|r| &lt; 0.10), so they carry zero weight instead of an invented one. See Method &amp; validation.</p>
+  </section>
+
+  <section id="view-detail" class="view" hidden>
+    <a class="back" href="#/">← Back to the board</a>
+    <div id="detail-body"></div>
+  </section>
+
+  <section id="view-comparables" class="view" hidden>
+    <h2>Market comparables — the 119 protocols the model learned from</h2>
+    <p>Every protocol in the snapshot that already has a token with a market cap, except exchange tokens. The multiple is the market’s own verdict: market cap ÷ TVL. The model is fitted on these rows and nothing else — no name is ever special-cased, and the board’s implied values are these multiples, refitted per protocol’s size and category.</p>
+    <div class="controls">
+      <input id="cq" type="search" placeholder="Search comparables…" aria-label="Search comparables">
+      <select id="csort" aria-label="Sort comparables">
+        <option value="multiple">Sort: multiple ↓</option>
+        <option value="mcap">Sort: market cap ↓</option>
+        <option value="tvl">Sort: TVL ↓</option>
+      </select>
+    </div>
+    <table class="board">
+      <thead>
+        <tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Multiple</th><th class="num">7d</th></tr>
+      </thead>
+      <tbody id="comp-body"></tbody>
+    </table>
+  </section>
+
+  <section id="view-method" class="view" hidden>
+    <h2>Method &amp; validation — everything the board claims, and how it was checked</h2>
+    <div id="method-body"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Token Radar v2 — a fitted model, not a hunch. The snapshot is DefiLlama data fetched 2026-11-14; the board states what a token would be worth <i>if the protocol’s record stayed as it is</i>. It does not predict whether or when a token is issued. Implied values are the entry’s own claim, never make.fun’s. Farm plans are research, not financial advice; never farm with money you cannot afford to lose, and never pay to claim an airdrop.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="method.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
